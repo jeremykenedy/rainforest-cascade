@@ -150,4 +150,16 @@ public final class WaterfallOptionsTest {
     assertFalse(SettingsValues.isSupported("randomize_all", "yes"));
     assertFalse(SettingsValues.isSupported("other", "value"));
   }
+
+  @org.junit.Test
+  public void supportsNewSceneControlsAndClock() {
+    for (String[] row : SettingsValues.EXTRA) {
+      for (String value : row[3].split("\\|"))
+        assertTrue(SettingsValues.isSupported(row[0], value));
+      assertFalse(SettingsValues.isSupported(row[0], "invalid"));
+    }
+    assertTrue(SettingsValues.isSupported("show_clock", "true"));
+    assertTrue(SettingsValues.isSupported("show_clock", "false"));
+    assertFalse(SettingsValues.isSupported("show_clock", "invalid"));
+  }
 }

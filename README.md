@@ -3,7 +3,7 @@
   <a href="https://github.com/jeremykenedy/rainforest-cascade#gh-dark-mode-only"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="art/banner-mobile-still-dark.d5171576048d.svg"><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still-dark.254bae11ffa8.svg"><source media="(max-width: 600px)" srcset="art/banner-mobile-dark.442a0ba1f7b1.svg"><img src="art/banner-dark.06a203cdc11a.svg#gh-dark-mode-only" alt="Rainforest Cascade" width="800"></picture></a>
 </p>
 
-<p align="center">Three recorded waterfalls and an original sunrise flower garden, with quiet atmospheric controls.</p>
+<p align="center">A moving 3D waterfall, forest and pool with adjustable flow, mist and lighting.</p>
 
 <p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
 
@@ -43,19 +43,18 @@ The app has no ads, analytics, telemetry, diagnostics, crash reporting, or track
 
 ## Features
 
-The 1.1.0 build replaces the original painted waterfall. Native checks cover all four scenes on API 34; the exact signed production build also passed remote Preview, moving garden playback and an actual night test-Dream with Back on a physical AFTDEC012E Fire TV. See [verification](docs/VERIFICATION.md) for the artifact and limits.
-
-- Three licensed real moving environments: a wooded cascade, mossy stone falls and a snowy canyon waterfall.
-- A separate original sunrise flower garden with animated falling water, pond ripples, mist and foreground foliage. This is rendered artwork, not recorded footage.
-- Aspect-preserving 1080p scenes with wide, balanced and close framing. Camera framing changes the view without stretching water or rocks.
-- Actual slow, natural or fast video playback.
-- Daylight or cool night grading, plus separate added mist and sunlight shimmer.
-- Very slow full-scene drift, per-setting random choices and a master random mode.
-- Existing remote settings and stable host provider, with offline source credits and full application license.
+| Feature | What it does | Guide |
+| --- | --- | --- |
+| Live waterfall | Flowing water, rock cliffs, a reflective pool and impact mist. | [Architecture](docs/ARCHITECTURE.md) |
+| Water formation | Choose a curtain, split falls or terraces, then set width, speed and foam. | [Configuration](docs/CONFIGURATION.md) |
+| Surroundings | Forest, mossy stone, canyon and garden choices with day or night lighting. | [Configuration](docs/CONFIGURATION.md) |
+| Appearance and motion | Set haze, brightness, camera movement, water ripples and the requested frame rate. | [Configuration](docs/CONFIGURATION.md) |
+| Optional clock | Show local time over the moving scene. | [Configuration](docs/CONFIGURATION.md) |
+| TV integration | DreamService, native preview and a local settings provider. | [Installation](docs/INSTALLATION.md) |
 
 ## Requirements
 
-Android API 23 or newer, OpenGL ES 2.0 and H.264 decoding are required. The project targets API 36. The replacement uses 1920x1080 recorded and rendered scenes; a 4K panel or higher-resolution original source does not establish native 4K composition.
+Android API 23 or newer and OpenGL ES 2.0 are required. The project targets API 36. The display supplies the render surface. See [verification](docs/VERIFICATION.md) for tested behavior and performance limits.
 
 Current native and physical results are distinguished in [device verification](docs/VERIFICATION.md). Automatic idle activation across vendor configurations and sustained thermal/power behavior remain unverified.
 
@@ -90,48 +89,9 @@ Repeat the install command to update the existing package. This downloads the la
 
 ## Screenshots
 
-The first row includes the exact final production APK on a physical AFTDEC012E Fire TV in daylight Preview and a bound night DreamService, followed by its wide emulator garden view. Remaining native captures show framing, effects and remote controls on API 34. All captures are 1920x1080; scene screenshots retain the corresponding [media licenses](docs/MEDIA.md).
+[See the scene and settings](docs/SCREENSHOTS.md), captured from the Android TV build.
 
-<table>
-  <tr>
-    <td width="33%"><img src="art/screenshots/fire-tv-garden-day.png" alt="Original sunrise flower garden running on physical Fire TV" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/fire-tv-garden-night-dream.png" alt="Cool night garden through actual bound DreamService on physical Fire TV" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/garden-wide-view.png" alt="Wide sunrise garden through the API34 native preview" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="art/screenshots/forest-wide-view.png" alt="Wooded cascade, wide view, actual native Android TV preview" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/forest-balanced.png" alt="Wooded cascade, balanced framing, actual native Android TV preview" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/forest-close-view.png" alt="Wooded cascade, close view, actual native Android TV preview" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="art/screenshots/stone-wide-view.png" alt="Mossy stone falls, wide view, actual native Android TV preview" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/stone-balanced.png" alt="Mossy stone falls, balanced framing, actual native Android TV preview" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/stone-close-view.png" alt="Mossy stone falls, close view, actual native Android TV preview" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="art/screenshots/canyon-wide-view.png" alt="Snowy canyon waterfall, wide view, actual native Android TV preview" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/canyon-balanced.png" alt="Snowy canyon waterfall, balanced framing, actual native Android TV preview" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/canyon-close-view.png" alt="Snowy canyon waterfall, close view, actual native Android TV preview" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="art/screenshots/forest-heavy-mist.png" alt="Added heavy mist, actual native Android TV capture" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/forest-sunlight.png" alt="Added sunlight shimmer, actual native Android TV capture" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/forest-night-heavy-slow.png" alt="Cool night grade with mist and slow playback, actual native Android TV capture" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="33%"><img src="art/screenshots/settings-garden.png" alt="Remote-operated native settings, actual native Android TV capture" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/credits-garden.png" alt="Bundled source credits, actual native Android TV capture" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/credits-garden-scrolled.png" alt="Full application license scrolled with the remote, actual native Android TV capture" width="100%"></td>
-  </tr>
-
-  <tr>
-    <td width="33%"><img src="art/screenshots/garden-wide-view.png" alt="Original rendered sunrise garden at wide framing" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/garden-balanced.png" alt="Original garden at balanced framing" width="100%"></td>
-    <td width="33%"><img src="art/screenshots/garden-close-heavy-fast.png" alt="Close garden framing with added mist and fast playback" width="100%"></td>
-  </tr>
-</table>
-
-The garden also has actual native [night grading](art/screenshots/garden-night-heavy-slow.png) and [DreamService](art/screenshots/dream-garden.png) captures. Recorded-scene captures retain their original per-image APK provenance because their videos, shader and renderer are unchanged. Garden and refreshed settings/credits captures use the four-scene production build. See [garden artwork and verification](docs/GARDEN.md).
+![Rainforest Cascade running in native Android TV Preview](art/screenshots/scene-1.2.0-api34.png)
 
 ## Building and testing
 
@@ -150,6 +110,8 @@ bash scripts/check-style.sh
 The Java coverage gate is 100% line and branch coverage for the project-owned settings and option-resolution logic. Android framework, decoder, graphics and lifecycle code require native verification and are outside host JaCoCo coverage. The Python installer is gated at 100% line and branch coverage.
 
 ## Documentation
+
+[Current native screenshots](docs/SCREENSHOTS.md) | [1.2.0 release notes](docs/releases/v1.2.0.md)
 
 - [Original sunrise garden, rendering and limits](docs/GARDEN.md)
 - [Architecture](docs/ARCHITECTURE.md)

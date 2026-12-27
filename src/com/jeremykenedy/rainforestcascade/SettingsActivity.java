@@ -47,9 +47,7 @@ public final class SettingsActivity extends Activity {
         "Surroundings",
         "environment",
         new String[] {"forest", "stone", "canyon", "garden", "random"},
-        new String[] {
-          "Forest", "Mossy stone", "Canyon", "Sunrise flower garden (rendered)", "Random"
-        },
+        new String[] {"Forest", "Mossy stone", "Canyon", "Forest garden", "Random"},
         "forest");
     addChoice(
         content,
@@ -60,10 +58,10 @@ public final class SettingsActivity extends Activity {
         "day");
     addChoice(
         content,
-        "Framing",
+        "Waterfall width",
         "width",
         new String[] {"narrow", "curtain", "wide", "random"},
-        new String[] {"Wide view", "Balanced", "Close view", "Random"},
+        new String[] {"Narrow", "Curtain", "Wide", "Random"},
         "curtain");
     addChoice(
         content,
@@ -102,7 +100,27 @@ public final class SettingsActivity extends Activity {
     credits.setText("Credits and licenses");
     credits.setOnClickListener(view -> CreditsDialog.show(this));
     content.addView(credits);
+    addExtraChoices(content);
+    CheckBox clock = new CheckBox(this);
+    clock.setText("Show clock");
+    clock.setChecked(preferences.getBoolean("show_clock", false));
+    clock.setOnCheckedChangeListener(
+        (button, checked) -> preferences.edit().putBoolean("show_clock", checked).apply());
+    content.addView(clock);
     setContentView(scroll);
+  }
+
+  private void addExtraChoices(LinearLayout content) {
+    for (String[] row : SettingsValues.EXTRA) {
+      String[] values = row[3].split("\\|");
+      String[] labels = new String[values.length];
+      for (int i = 0; i < values.length; i++) {
+        String value = values[i];
+        labels[i] = Character.toUpperCase(value.charAt(0)) + value.substring(1);
+        if ("frame_rate".equals(row[0])) labels[i] += " fps";
+      }
+      addChoice(content, row[1], row[0], values, labels, row[2]);
+    }
   }
 
   private void addChoice(

@@ -1,4 +1,8 @@
-# Verification
+# Version 1.2.0 verification
+
+The replacement renderer compiled and ran in native Preview on the Google TV API 34 emulator at 1920 by 1080. Two captures separated in time show motion. The settings activity rendered. Wide terraced falls, higher whitewater and the clock also rendered, and the saved settings matched their prior values after restoration. The final default pool capture had zero pixels at or above 245 in all three RGB channels in its bottom 250 rows, after correcting the overbright pool reflection. The [current gallery](SCREENSHOTS.md) shows those native captures. Host scene geometry, settings validation and installer tests passed. Sustained physical device performance, automatic DreamService activation and all option combinations remain unverified. The following notes document earlier versions.
+
+# Earlier verification
 
 ## Production 1.1.0 artifact
 

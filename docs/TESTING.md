@@ -1,28 +1,16 @@
 # Testing
 
-Run installer tests and their coverage gate:
+Run the host checks and build the native APK.
 
-```bash
+```sh
 bash test.sh
-bash scripts/test-python-coverage.sh
-```
-
-Run actual Java formatting, settings tests and the 100% line and branch gate:
-
-```bash
-bash scripts/test-coverage.sh
-```
-
-Build the APK and verify media hashes, all three recordings and the original rendered garden loop, uncompressed playable video entries, XML, and the packaged offline NOTICE and LICENSE:
-
-```bash
 bash build.sh
-python3 scripts/check-artifacts.py
+python3 scripts/check-docs.py
 python3 scripts/check-privacy.py
 ```
 
-Host JaCoCo covers the option resolver and settings validation. Android lifecycle, decoder and graphics callbacks require native checks and are outside that percentage. The previous COVEREDCOUNT threshold did not enforce full coverage; the current gate uses COVEREDRATIO 1.0. Formatting runs from the source root and checks actual Java files.
+The scene geometry test checks finite triangles, deterministic generation, independent leaf counts, scene changes and a 24 MB vertex data limit. Waterfall checks also cover the pool, spray, split formation and terraces. The settings tests check accepted choices and rejection of unsupported values. Installer tests cover download trust, checksums and failure handling.
 
-Before a native test, record the selected screensaver, enabled state and all seven preferences. Test every environment and framing, both lighting modes, each speed, mist and sunlight, settings persistence, provider reads and writes, credits navigation, actual DreamService behavior, and Back/Home return paths. Capture the running renderer after it settles, inspect the complete moving loop and boundary, and restore the prior state. A directly launched preview does not prove idle activation on a physical TV.
+Run the Java formatting and settings coverage checks with `bash scripts/test-coverage.sh` and installer coverage with `bash scripts/test-python-coverage.sh`. `python3 scripts/check-artifacts.py` verifies the bundled shaders and notices and rejects video files in the APK.
 
-Review each complete source recording for people, words, watermarks, camera movement and internal cuts before selecting a continuous shot. Inspect the encoded loop for empty frames, camera jumps and visible crossfade ghosts. Automated frame differences support visual review; they do not replace it or establish decoder performance.
+Android TV checks must cover shader compilation, visible sustained movement, changing the new controls, preview, actual DreamService behavior, clock visibility, suspend/resume and Back. Capture the running final build. Record existing settings and compare them after installation. Geometry tests do not establish visual quality or physical TV frame rate.

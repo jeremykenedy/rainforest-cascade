@@ -47,7 +47,8 @@ public final class SettingsProvider extends ContentProvider {
     Context context = getContext();
     if (context == null) return 0;
     SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(context).edit();
-    if ("randomize_all".equals(key)) editor.putBoolean(key, Boolean.parseBoolean(value));
+    if ("show_clock".equals(key) || "randomize_all".equals(key))
+      editor.putBoolean(key, Boolean.parseBoolean(value));
     else editor.putString(key, value);
     editor.apply();
     return 1;
@@ -87,6 +88,11 @@ public final class SettingsProvider extends ContentProvider {
           "true|false",
           false
         });
+    for (String[] row : SettingsValues.EXTRA) {
+      cursor.addRow(new Object[] {row[0], row[1], "choice", row[2], row[3], false});
+    }
+    cursor.addRow(
+        new Object[] {"show_clock", "Show clock", "boolean", "false", "true|false", false});
     return cursor;
   }
 
@@ -101,6 +107,10 @@ public final class SettingsProvider extends ContentProvider {
     cursor.addRow(new Object[] {"sunlight", p.getString("sunlight", "on")});
     cursor.addRow(
         new Object[] {"randomize_all", Boolean.toString(p.getBoolean("randomize_all", false))});
+    for (String[] row : SettingsValues.EXTRA) {
+      cursor.addRow(new Object[] {row[0], p.getString(row[0], row[2])});
+    }
+    cursor.addRow(new Object[] {"show_clock", Boolean.toString(p.getBoolean("show_clock", false))});
     return cursor;
   }
 
